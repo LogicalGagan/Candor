@@ -1,0 +1,15 @@
+# Local Environment Settings
+.env
+
+# API facts Cache and downloaded files
+.cache/
+data_availability.csv
+
+# Python byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS Files
+.DS_Store
+Thumbs.db
