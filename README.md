@@ -18,37 +18,38 @@ Candor uses a decoupled, contract-bridged pipeline architecture:
 ```mermaid
 graph TD
     %% Sources
-    subgraph Data Sources
+    subgraph DS ["Data Sources"]
         API_Ninjas["API Ninjas Transcript API"]
         SEC_Edgar["SEC EDGAR API (Company Facts)"]
     end
 
     %% Ingestion
-    subgraph Ingestion & Cache
+    subgraph IC ["Ingestion & Cache"]
         Transcript_Mgr["Transcript Manager<br>(Local JSON Cache)"]
         Filing_Mgr["SEC Ingestion Engine<br>(User-Agent Compliant)"]
         Local_Db[".cache/ JSON Files"]
     end
 
     %% Pipelines
-    subgraph Narrative Agent (Workstream A)
+    subgraph NA ["Narrative Agent (Workstream A)"]
         Claim_Extractor["Narrative Claim Agent<br>(LLM/Prompt Engine)"]
     end
 
-    subgraph Numbers Agent (Workstream B)
+    subgraph NU ["Numbers Agent (Workstream B)"]
         Math_Engine["Financial Grounding Agent<br>(Time-Series Ratios Calculator)"]
     end
 
     %% scoring
-    subgraph Divergence Engine
+    subgraph DE ["Divergence Engine"]
         Divergence_Scorer["Scoring & Verdict Engine<br>(Deterministic Matcher)"]
         Scoring_Matrix["Longitudinal Credibility Tracker"]
     end
 
     %% Presentation
-    subgraph Presentation Layer
+    subgraph PL ["Presentation Layer"]
         Streamlit_App["Streamlit Dashboard UI<br>(Pure White / Indigo Accent)"]
     end
+
 
     API_Ninjas --> Transcript_Mgr
     SEC_Edgar --> Filing_Mgr
